@@ -1,0 +1,41 @@
+# Job d'ingestion : telecharge le CSV SNCF depuis data.gouv.fr
+# et le depose tel quel dans la couche bronze du bucket S3.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: ingest-bronze
+  labels:
+    app: sncf-pipeline
+    layer: bronze
+spec:
+  backoffLimit: 2
+  ttlSecondsAfterFinished: 86400
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: ingest
+          image: amazon/aws-cli:latest
+          command: ["sh", "-c"]
+          args:
+            - |
+              set -e
+              echo "Debut ingestion : $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+              curl -fsSL -o /tmp/regularite-mensuelle-tgv-aqst.csv "$SOURCE_URL"
+              ls -l /tmp/regularite-mensuelle-tgv-aqst.csv
+              sha256sum /tmp/regularite-mensuelle-tgv-aqst.csv
+              aws s3 cp /tmp/regularite-mensuelle-tgv-aqst.csv \
+                "s3://$BUCKET/bronze/sncf/regularite-mensuelle-tgv-aqst.csv"
+              aws s3 ls "s3://$BUCKET/bronze/sncf/" --recursive --human-readable
+              echo "Fin ingestion : $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          envFrom:
+            - configMapRef:
+                name: sncf-s3-config
+            - secretRef:
+                name: sncf-s3-credentials
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              memory: 256Mi
