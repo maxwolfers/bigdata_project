@@ -41,7 +41,7 @@ kubectl wait --for=condition=complete job/ingest-bronze --timeout=180s
 kubectl logs job/ingest-bronze
 
 # 2. Silver + gold : dbt + DuckDB, lecture et ecriture directes sur S3
-pip install -q "dbt-duckdb==1.9.*"
+pip install -r requirements.txt
 cd src/dbt_sncf && dbt build --profiles-dir . && cd ../..
 aws s3 ls "s3://$KUBERNETES_NAMESPACE/" --recursive --human-readable
 ```
