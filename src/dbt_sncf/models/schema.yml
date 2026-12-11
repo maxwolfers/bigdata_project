@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: stg_regularite
+    description: Couche silver, une ligne par mois, service et liaison.
+    columns:
+      - name: mois
+        data_tests: [not_null]
+      - name: service
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['NATIONAL', 'INTERNATIONAL']
+      - name: gare_depart
+        data_tests: [not_null]
+      - name: gare_arrivee
+        data_tests: [not_null]
+      - name: nb_prevus
+        data_tests: [not_null]
+
+  - name: gold_liaison_annee
+    description: Taux de retard et cause dominante par liaison et par annee.
+    columns:
+      - name: liaison
+        data_tests: [not_null]
+      - name: cause_dominante
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['externe', 'infrastructure', 'gestion_trafic', 'materiel_roulant', 'gestion_gare', 'voyageurs']
+              config:
+                where: "nb_retard_arrivee > 0"
+
+  - name: gold_classement_liaisons
+    description: Classement des liaisons sur 2018-2026 (au moins 2000 trains circules).
+    columns:
+      - name: liaison
+        data_tests: [not_null]

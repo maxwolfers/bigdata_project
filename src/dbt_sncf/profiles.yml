@@ -1,0 +1,19 @@
+# Aucun secret ici : les identifiants S3 temporaires sont lus dans les variables AWS_* d'Onyxia.
+sncf:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: sncf.duckdb
+      threads: 4
+      extensions: [httpfs]
+      settings:
+        TimeZone: UTC
+      secrets:
+        - type: s3
+          key_id: "{{ env_var('AWS_ACCESS_KEY_ID', '') }}"
+          secret: "{{ env_var('AWS_SECRET_ACCESS_KEY', '') }}"
+          session_token: "{{ env_var('AWS_SESSION_TOKEN', '') }}"
+          endpoint: "{{ env_var('AWS_S3_ENDPOINT', 's3.amazonaws.com') }}"
+          region: "{{ env_var('AWS_DEFAULT_REGION', 'us-east-1') }}"
+          url_style: path

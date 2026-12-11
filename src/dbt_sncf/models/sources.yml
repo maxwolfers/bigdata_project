@@ -1,0 +1,21 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: Donnees brutes deposees par le Job Kubernetes ingest-bronze (aucune modification).
+    tables:
+      - name: regularite_tgv
+        description: Regularite mensuelle TGV par liaison (AQST), SNCF Voyageurs, licence ODbL.
+        meta:
+          external_location: >-
+            read_csv('{{ var("bucket_root", "s3://" ~ env_var("KUBERNETES_NAMESPACE")) }}/bronze/sncf/regularite-mensuelle-tgv-aqst.csv',
+              delim = ';', header = true, all_varchar = true, quote = '"',
+              names = ['mois', 'service', 'gare_depart', 'gare_arrivee', 'duree_moyenne_min',
+                       'nb_prevus', 'nb_annules', 'commentaire_annulations',
+                       'nb_retard_depart', 'retard_moy_retardes_depart', 'retard_moy_tous_depart',
+                       'commentaire_retards_depart',
+                       'nb_retard_arrivee', 'retard_moy_retardes_arrivee', 'retard_moy_tous_arrivee',
+                       'commentaire_retards_arrivee',
+                       'nb_retard_15', 'retard_moy_15', 'nb_retard_30', 'nb_retard_60',
+                       'pct_cause_externe', 'pct_cause_infrastructure', 'pct_cause_gestion_trafic',
+                       'pct_cause_materiel_roulant', 'pct_cause_gestion_gare', 'pct_cause_voyageurs'])

@@ -1,0 +1,20 @@
+name: sncf
+version: "1.0.0"
+config-version: 2
+profile: sncf
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars: {}
+# bucket_root : par defaut s3://$KUBERNETES_NAMESPACE ; en local : --vars "{bucket_root: ./data}"
+
+models:
+  sncf:
+    silver:
+      +schema: silver
+    gold:
+      +schema: gold
