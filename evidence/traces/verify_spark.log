@@ -1,0 +1,27 @@
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+/opt/spark/python/pyspark/testing/utils.py:127: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.
+  require_minimum_pandas_version()
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+/opt/spark/python/pyspark/sql/pandas/conversion.py:324: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.
+  require_minimum_pandas_version()
+Namespace : user-m-wolfers-ece  |  2026-12-11 02:38:40 UTC
+
+Lignes bronze lues par Spark : 12907
+Liaisons classees : dbt=121  spark=121  presentes d'un seul cote=0
+Ecart max de taux de retard : 0.000000  |  causes dominantes differentes : 0
+
+Top 5 (dbt vs Spark) :
+ rang                                 liaison  taux_retard_arrivee  taux_spark cause_dominante    cause_spark
+    1                    ITALIE -> PARIS LYON               0.3303      0.3303  gestion_trafic gestion_trafic
+    2 CHAMBERY CHALLES LES EAUX -> PARIS LYON               0.2714      0.2714  gestion_trafic gestion_trafic
+    3                 LYON PART DIEU -> LILLE               0.2645      0.2645  gestion_trafic gestion_trafic
+    4               MACON LOCHE -> PARIS LYON               0.2619      0.2619  gestion_trafic gestion_trafic
+    5       LYON PART DIEU -> MARNE LA VALLEE               0.2540      0.2540  gestion_trafic gestion_trafic
+
+Controle Python pur pour ITALIE -> PARIS LYON : 2278/6897 = 0.3303 (dbt 0.3303)
+
+Temps : demarrage session Spark 12.0 s | calcul Spark 14.8 s | meme lecture + agregation DuckDB 0.3 s
+VERIFICATION : OK

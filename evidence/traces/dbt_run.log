@@ -1,0 +1,43 @@
+02:35:08  Running with dbt=1.12.8
+02:35:09  Registered adapter: duckdb=1.9.6
+02:35:09  Unable to do partial parsing because a project config has changed
+02:35:14  Found 4 models, 11 data tests, 1 source, 475 macros
+02:35:14  
+02:35:14  Concurrency: 4 threads (target='dev')
+02:35:14  
+02:35:14  1 of 15 START sql external model main_silver.stg_regularite .................... [RUN]
+02:35:15  1 of 15 OK created sql external model main_silver.stg_regularite ............... [OK in 0.91s]
+02:35:15  4 of 15 START test not_null_stg_regularite_gare_arrivee ........................ [RUN]
+02:35:15  5 of 15 START test not_null_stg_regularite_gare_depart ......................... [RUN]
+02:35:15  2 of 15 START test accepted_values_stg_regularite_service__NATIONAL__INTERNATIONAL  [RUN]
+02:35:15  3 of 15 START test assert_cle_silver_unique .................................... [RUN]
+02:35:16  4 of 15 PASS not_null_stg_regularite_gare_arrivee .............................. [PASS in 0.47s]
+02:35:16  6 of 15 START test not_null_stg_regularite_mois ................................ [RUN]
+02:35:16  2 of 15 PASS accepted_values_stg_regularite_service__NATIONAL__INTERNATIONAL ... [PASS in 0.53s]
+02:35:16  3 of 15 PASS assert_cle_silver_unique .......................................... [PASS in 0.49s]
+02:35:16  7 of 15 START test not_null_stg_regularite_nb_prevus ........................... [RUN]
+02:35:16  5 of 15 PASS not_null_stg_regularite_gare_depart ............................... [PASS in 0.59s]
+02:35:16  6 of 15 PASS not_null_stg_regularite_mois ...................................... [PASS in 0.18s]
+02:35:16  7 of 15 PASS not_null_stg_regularite_nb_prevus ................................. [PASS in 0.08s]
+02:35:16  9 of 15 START sql external model main_gold.gold_liaison_annee .................. [RUN]
+02:35:16  8 of 15 START sql external model main_silver.dq_rapport ........................ [RUN]
+02:35:16  9 of 15 OK created sql external model main_gold.gold_liaison_annee ............. [OK in 0.29s]
+02:35:16  11 of 15 START test assert_aucune_ligne_perdue ................................. [RUN]
+02:35:16  10 of 15 START test accepted_values_gold_liaison_annee_cause_dominante__externe__infrastructure__gestion_trafic__materiel_roulant__gestion_gare__voyageurs  [RUN]
+02:35:16  12 of 15 START test assert_taux_entre_0_et_1 ................................... [RUN]
+02:35:16  8 of 15 OK created sql external model main_silver.dq_rapport ................... [OK in 0.39s]
+02:35:16  13 of 15 START test not_null_gold_liaison_annee_liaison ........................ [RUN]
+02:35:16  10 of 15 PASS accepted_values_gold_liaison_annee_cause_dominante__externe__infrastructure__gestion_trafic__materiel_roulant__gestion_gare__voyageurs  [PASS in 0.27s]
+02:35:16  11 of 15 PASS assert_aucune_ligne_perdue ....................................... [PASS in 0.27s]
+02:35:16  12 of 15 PASS assert_taux_entre_0_et_1 ......................................... [PASS in 0.28s]
+02:35:16  13 of 15 PASS not_null_gold_liaison_annee_liaison .............................. [PASS in 0.19s]
+02:35:16  14 of 15 START sql external model main_gold.gold_classement_liaisons ........... [RUN]
+02:35:17  14 of 15 OK created sql external model main_gold.gold_classement_liaisons ...... [OK in 0.18s]
+02:35:17  15 of 15 START test not_null_gold_classement_liaisons_liaison .................. [RUN]
+02:35:17  15 of 15 PASS not_null_gold_classement_liaisons_liaison ........................ [PASS in 0.05s]
+02:35:17  
+02:35:17  Finished running 4 external models, 11 data tests in 0 hours 0 minutes and 3.08 seconds (3.08s).
+02:35:17  
+02:35:17  Completed successfully
+02:35:17  
+02:35:17  Done. PASS=15 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=15

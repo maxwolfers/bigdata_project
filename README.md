@@ -26,12 +26,26 @@ Pour chacune, quelle cause de retard domine ?
 - Processed : `s3://user-m-wolfers-ece/silver/sncf/` et `s3://user-m-wolfers-ece/gold/sncf/`
 
 ## Reproduction
-A completer au fil des etapes.
+Toutes les commandes se lancent dans le terminal du service `vscode-pyspark` d'Onyxia.
+Le quota du namespace est de 4 CPU : lancer le service avec `cpu 3000m` / `memory 3000Mi` pour laisser de la place au Job.
 
 ```bash
-# 1. Ingestion bronze (Job Kubernetes)
-cd bigdata_project
-bash src/ingest/create_k8s_config.sh
+# 0. Recuperer le projet
+git clone https://github.com/maxwolfers/bigdata_project.git && cd bigdata_project
+aws s3 mb "s3://$KUBERNETES_NAMESPACE" 2>/dev/null || true   # cree le bucket s'il n'existe pas
+
+# 1. Bronze : Job Kubernetes qui telecharge le CSV et le depose sur S3
+bash src/ingest/create_k8s_config.sh          # ConfigMap + Secret (relancable)
 kubectl apply -f k8s/job-ingest-bronze.yaml
-kubectl logs -f job/ingest-bronze
+kubectl wait --for=condition=complete job/ingest-bronze --timeout=180s
+kubectl logs job/ingest-bronze
+
+# 2. Silver + gold : dbt + DuckDB, lecture et ecriture directes sur S3
+pip install -q "dbt-duckdb==1.9.*"
+cd src/dbt_sncf && dbt build --profiles-dir . && cd ../..
+aws s3 ls "s3://$KUBERNETES_NAMESPACE/" --recursive --human-readable
 ```
+
+Relance : chaque etape est idempotente. Le script de l'etape 1 supprime l'ancien Job avant d'en creer un nouveau,
+et dbt reecrit les fichiers Parquet. En cas d'erreur `ExpiredToken`, redemarrer le service Onyxia (identifiants S3 temporaires)
+puis relancer `create_k8s_config.sh`.
