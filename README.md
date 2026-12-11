@@ -28,6 +28,9 @@ Pour chacune, quelle cause de retard domine ?
 ## Reproduction
 Toutes les commandes se lancent dans le terminal du service `vscode-pyspark` d'Onyxia.
 Le quota du namespace est de 4 CPU : lancer le service avec `cpu 3000m` / `memory 3000Mi` pour laisser de la place au Job.
+Tout enchainer d'un coup, depuis la racine du repo :
+
+bash src/run_all.sh
 
 ```bash
 # 0. Recuperer le projet
