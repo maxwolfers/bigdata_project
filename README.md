@@ -5,7 +5,7 @@
 - GRISLAIN Thomas
 
 ## Prerequisites
-- Compte Onyxia avec un service `vscode-pyspark` (cpu 4000m, memory 4000Mi), role Kubernetes admin active
+- Compte Onyxia avec un service `vscode-pyspark` (cpu 3000m, memory 3000Mi), role Kubernetes admin active
 - Bucket S3 personnel `user-m-wolfers-ece` (cree par Onyxia)
 - `kubectl`, `aws` CLI, `uv` (deja presents dans le service vscode-pyspark)
 
@@ -47,6 +47,9 @@ kubectl logs job/ingest-bronze
 pip install -r requirements.txt
 cd src/dbt_sncf && dbt build --profiles-dir . && cd ../..
 aws s3 ls "s3://$KUBERNETES_NAMESPACE/" --recursive --human-readable
+
+# 3. Verification : PySpark relit le CSV brut et compare au gold
+python src/verify/verify_spark.py
 ```
 
 Relance : chaque etape est idempotente. Le script de l'etape 1 supprime l'ancien Job avant d'en creer un nouveau,
